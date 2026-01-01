@@ -5,7 +5,6 @@ using System.Net;
 using System.Net.Sockets;
 using System.Text;
 using System.Text.Json;
-using System.IO;
 
 namespace SecureServer.Services
 {
@@ -28,30 +27,37 @@ namespace SecureServer.Services
                 _isRunning = true;
                 Console.WriteLine($"[INFO] Sunucu Başlatıldı: {_listener.LocalEndpoint}");
                 Task.Run(() => ListenForClients());
+              
+                Task.Run(() => AutoShowStatus());
             }
             catch (Exception ex) { Console.WriteLine($"[FATAL] {ex.Message}"); }
         }
-        // ServerManager sınıfının içine ekle
+
+        private async Task AutoShowStatus()
+        {
+            while (_isRunning)
+            {
+                ShowActiveUsers();
+                await Task.Delay(30000);
+            }
+        }
+
         public void ShowActiveUsers()
         {
-            Console.WriteLine("\n--- Kayıtlı/Aktif Kullanıcılar ---");
+            Console.WriteLine("\n--- Kullanıcı Durum Paneli ---");
             lock (RegisteredUsers)
             {
-                if (RegisteredUsers.Count == 0)
+                foreach (var user in RegisteredUsers.Values)
                 {
-                    Console.WriteLine("Hiçbir kullanıcı yok.");
-                }
-                else
-                {
-                    foreach (var user in RegisteredUsers)
-                    {
-                        // Mailbox'taki bekleyen mesaj sayısını da gösterelim (Madde 6-7 için kanıt olur)
-                        Console.WriteLine($"- Kullanıcı: {user.Key} | Bekleyen Mesaj: {user.Value.Mailbox.Count}");
-                    }
+                  
+                    bool isOnline = (DateTime.UtcNow - user.LastSeen).TotalSeconds < 12;
+                    string status = isOnline ? "\x1b[32m[ONLINE]\x1b[0m" : "\x1b[31m[OFFLINE]\x1b[0m";
+                    Console.WriteLine($"{status} {user.Username.PadRight(10)} | Mesaj: {user.Mailbox.Count} | Son Görülme: {user.LastSeen.ToLocalTime()}");
                 }
             }
-            Console.WriteLine("----------------------------------\n");
+            Console.WriteLine("------------------------------\n");
         }
+
         public void StopListening()
         {
             _isRunning = false;
@@ -86,78 +92,100 @@ namespace SecureServer.Services
                         await SendPacketAsync(stream, response);
                     }
                 }
-                catch (Exception ex) { Console.WriteLine($"[ERROR] Bağlantı hatası: {ex.Message}"); }
+                catch (Exception ex) { Console.WriteLine($"[ERROR] {ex.Message}"); }
             }
         }
 
         private MessagePacket CreateResponse(MessagePacket packet)
         {
-            Console.WriteLine($"[LOG] İstek: {packet.Type} -> {packet.Sender}");
-
-            try
+            if (!string.IsNullOrEmpty(packet.Sender))
             {
-                switch (packet.Type)
+                lock (RegisteredUsers)
                 {
-                    case MessagePacket.PacketType.Register:
-                        return HandleRegistration(packet);
-
-                    case MessagePacket.PacketType.SendMessage:
-                        return HandleMessaging(packet);
-
-                    case MessagePacket.PacketType.MailboxCheck:
-                        return HandleMailbox(packet);
-
-                    default:
-                        return ErrorPacket("Bilinmeyen işlem.");
+                    if (RegisteredUsers.ContainsKey(packet.Sender))
+                    {
+                        RegisteredUsers[packet.Sender].LastSeen = DateTime.UtcNow;
+                    }
                 }
             }
-            catch (Exception ex)
+
+            switch (packet.Type)
             {
-                Console.WriteLine($"[CRITICAL] {ex.Message}");
-                return ErrorPacket($"Sunucu Hatası: {ex.Message}");
+                case MessagePacket.PacketType.Register: return HandleRegistration(packet);
+                case MessagePacket.PacketType.SendMessage: return HandleMessaging(packet);
+                case MessagePacket.PacketType.MailboxCheck: return HandleMailbox(packet);
+                default: return ErrorPacket("Bilinmeyen işlem.");
             }
         }
 
         private MessagePacket HandleRegistration(MessagePacket packet)
         {
+            Console.WriteLine($"\n[BİLGİ] Kayıt isteği alındı: {packet.Sender}");
+            Console.WriteLine($"{packet.Sender} kullanıcısının resmi işleniyor...");
+
             if (string.IsNullOrEmpty(packet.Sender)) return ErrorPacket("İsim boş olamaz.");
-            if (packet.ImageBytes == null) return ErrorPacket("Resim yok.");
+            if (packet.ImageBytes == null) return ErrorPacket("Resim gönderilmedi (ImageBytes null).");
 
             lock (RegisteredUsers)
             {
-                if (RegisteredUsers.ContainsKey(packet.Sender))
-                {
-                    Console.WriteLine($"[INFO] {packet.Sender} tekrar giriş yaptı.");
-                    return SuccessPacket("Kullanıcı zaten kayıtlı (Oturum güncellendi).");
-                }
-
                 try
                 {
+                    string key;
+                  
                     using (var ms = new MemoryStream(packet.ImageBytes))
-                    using (var bmp = new Bitmap(ms))
                     {
-                        string key = LsbSteganography.ExtractKey(bmp);
-                        if (string.IsNullOrEmpty(key)) return ErrorPacket("Resimden şifre okunamadı.");
-
-                        var user = new User { Username = packet.Sender, SecretKey = key, Mailbox = new List<byte[]>() };
-                        RegisteredUsers.Add(packet.Sender, user);
-
-                        Console.WriteLine($"[KAYIT] {packet.Sender} başarıyla eklendi.");
-                        return SuccessPacket("Kayıt Başarılı. Oturum açıldı.");
+                        using (var bmp = new Bitmap(ms))
+                        {
+                        
+                            key = LsbSteganography.ExtractKey(bmp);
+                        }
                     }
+
+                   
+                    if (!string.IsNullOrEmpty(key))
+                    {
+                        Console.WriteLine($"Resimden başarıyla çıkarılan anahtar: {key}");
+                    }
+                    else
+                    {
+                        Console.WriteLine("[HATA] Resim işlendi ancak içinden bir anahtar çıkarılamadı!");
+                        return ErrorPacket("Resimden şifre okunamadı. Lütfen geçerli bir stego-resim seçin.");
+                    }
+
+                    if (RegisteredUsers.ContainsKey(packet.Sender))
+                    {
+                        RegisteredUsers[packet.Sender].SecretKey = key;
+                        RegisteredUsers[packet.Sender].LastSeen = DateTime.UtcNow;
+                        Console.WriteLine($"[GÜNCELLEME] {packet.Sender} kullanıcısının anahtarı güncellendi.");
+                        return SuccessPacket("Tekrar hoşgeldiniz. Anahtarınız güncellendi.");
+                    }
+
+                    var user = new User
+                    {
+                        Username = packet.Sender,
+                        SecretKey = key,
+                        Mailbox = new List<byte[]>(),
+                        LastSeen = DateTime.UtcNow
+                    };
+
+                    RegisteredUsers.Add(packet.Sender, user);
+                    Console.WriteLine($"[KAYIT TAMAMLANDI] {packet.Sender} sisteme eklendi.");
+
+                    return SuccessPacket("Kayıt Başarılı.");
                 }
                 catch (Exception ex)
                 {
-                    Console.WriteLine($"[BMP ERROR] {ex.Message}");
-                    return ErrorPacket("Resim formatı geçersiz (Sunucu Hatası).");
+                    Console.WriteLine($"[KRİTİK HATA] Resim işlenirken hata oluştu: {ex.Message}");
+                    return ErrorPacket($"Sunucu hatası: {ex.Message}");
                 }
             }
         }
-
         private MessagePacket HandleMessaging(MessagePacket packet)
         {
             lock (RegisteredUsers)
             {
+                Console.WriteLine($"\n[MESAJ TRAFİĞİ] Gönderen: {packet.Sender} -> Alıcı: {packet.Receiver}");
+
                 if (!RegisteredUsers.ContainsKey(packet.Sender)) return ErrorPacket("Önce kayıt olun.");
                 if (!RegisteredUsers.ContainsKey(packet.Receiver)) return ErrorPacket("Alıcı bulunamadı.");
 
@@ -167,20 +195,20 @@ namespace SecureServer.Services
                     var receiver = RegisteredUsers[packet.Receiver];
 
                     string plain = DesEncryption.Decrypt(packet.Content, sender.SecretKey);
+                    Console.WriteLine($"[LOG] Adım 1: Gönderenin anahtarıyla mesaj başarıyla deşifre edildi.");
+
                     byte[] encrypted = DesEncryption.Encrypt(plain, receiver.SecretKey);
+                    Console.WriteLine($"[LOG] Adım 2: Mesaj, alıcının ({packet.Receiver}) anahtarıyla tekrar şifrelendi.");
 
                     receiver.Mailbox.Add(encrypted);
 
-                    
-                    Console.WriteLine($"[MESAJ] {packet.Sender} -> {packet.Receiver} gönderdi.");
-                    Console.WriteLine($"[DEBUG] {packet.Receiver} kullanıcısının kutusunda {receiver.Mailbox.Count} mesaj var.");
-
-                    return SuccessPacket("Mesaj iletildi.");
+                    Console.WriteLine($"[BAŞARILI] Mesaj alıcının posta kutusuna güvenle bırakıldı.");
+                    return SuccessPacket("Mesaj başarıyla iletildi.");
                 }
                 catch (Exception ex)
                 {
-                    Console.WriteLine($"[CRYPT ERROR] {ex.Message}");
-                    return ErrorPacket("Şifreleme hatası.");
+                    Console.WriteLine($"[KRİTİK HATA] Mesaj işleme hatası: {ex.Message}");
+                    return ErrorPacket("Şifreleme/Deşifreleme hatası oluştu.");
                 }
             }
         }
@@ -192,33 +220,27 @@ namespace SecureServer.Services
                 if (!RegisteredUsers.ContainsKey(packet.Sender)) return ErrorPacket("Kayıtlı değilsiniz.");
 
                 var user = RegisteredUsers[packet.Sender];
-                Console.WriteLine($"[CHECK] {packet.Sender} kutusuna bakıyor. Adet: {user.Mailbox.Count}");
 
                 if (user.Mailbox.Count > 0)
                 {
                     var msg = user.Mailbox[0];
                     user.Mailbox.RemoveAt(0);
 
+                    Console.WriteLine($"[TESLİMAT] {packet.Sender} bekleyen bir mesajını teslim aldı.");
+
                     return new MessagePacket
                     {
                         Type = MessagePacket.PacketType.MailboxCheck,
                         Content = msg,
-                        MetaData = "Yeni mesaj var."
+                        MetaData = "Yeni mesaj iletildi."
                     };
                 }
                 return SuccessPacket("Gelen kutusu boş.");
             }
         }
 
-        private MessagePacket SuccessPacket(string msg)
-        {
-            return new MessagePacket { Type = MessagePacket.PacketType.Acknowledge, MetaData = msg };
-        }
-
-        private MessagePacket ErrorPacket(string msg)
-        {
-            return new MessagePacket { Type = MessagePacket.PacketType.Error, MetaData = msg };
-        }
+        private MessagePacket SuccessPacket(string msg) => new MessagePacket { Type = MessagePacket.PacketType.Acknowledge, MetaData = msg };
+        private MessagePacket ErrorPacket(string msg) => new MessagePacket { Type = MessagePacket.PacketType.Error, MetaData = msg };
 
         private async Task SendPacketAsync(NetworkStream stream, MessagePacket packet)
         {

@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "VnfB0M1YdNs=",
+  "dgSpecHash": "ba+xbim5fPA=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Muhammed Gümüş\\source\\repos\\SecureMessaging\\CryptoCore\\CryptoCore.csproj",
+  "projectFilePath": "C:\\Users\\admin\\OneDrive\\Masaüstü\\secureSON\\SecureMessaging1\\CryptoCore\\CryptoCore.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\Muhammed Gümüş\\.nuget\\packages\\microsoft.win32.systemevents\\6.0.0\\microsoft.win32.systemevents.6.0.0.nupkg.sha512",
-    "C:\\Users\\Muhammed Gümüş\\.nuget\\packages\\system.drawing.common\\6.0.0\\system.drawing.common.6.0.0.nupkg.sha512"
+    "C:\\Users\\admin\\.nuget\\packages\\microsoft.win32.systemevents\\6.0.0\\microsoft.win32.systemevents.6.0.0.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\system.drawing.common\\6.0.0\\system.drawing.common.6.0.0.nupkg.sha512"
   ],
   "logs": []
 }

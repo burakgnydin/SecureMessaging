@@ -1,24 +1,24 @@
-/mnt/c/Users/Muhammed Gümüş/source/repos/SecureMessaging/SecureServer/bin/Debug/net8.0/SecureServer
-/mnt/c/Users/Muhammed Gümüş/source/repos/SecureMessaging/SecureServer/bin/Debug/net8.0/SecureServer.deps.json
-/mnt/c/Users/Muhammed Gümüş/source/repos/SecureMessaging/SecureServer/bin/Debug/net8.0/SecureServer.runtimeconfig.json
-/mnt/c/Users/Muhammed Gümüş/source/repos/SecureMessaging/SecureServer/bin/Debug/net8.0/SecureServer.dll
-/mnt/c/Users/Muhammed Gümüş/source/repos/SecureMessaging/SecureServer/bin/Debug/net8.0/SecureServer.pdb
-/mnt/c/Users/Muhammed Gümüş/source/repos/SecureMessaging/SecureServer/bin/Debug/net8.0/Microsoft.Win32.SystemEvents.dll
-/mnt/c/Users/Muhammed Gümüş/source/repos/SecureMessaging/SecureServer/bin/Debug/net8.0/System.Drawing.Common.dll
-/mnt/c/Users/Muhammed Gümüş/source/repos/SecureMessaging/SecureServer/bin/Debug/net8.0/runtimes/win/lib/net6.0/Microsoft.Win32.SystemEvents.dll
-/mnt/c/Users/Muhammed Gümüş/source/repos/SecureMessaging/SecureServer/bin/Debug/net8.0/runtimes/unix/lib/net6.0/System.Drawing.Common.dll
-/mnt/c/Users/Muhammed Gümüş/source/repos/SecureMessaging/SecureServer/bin/Debug/net8.0/runtimes/win/lib/net6.0/System.Drawing.Common.dll
-/mnt/c/Users/Muhammed Gümüş/source/repos/SecureMessaging/SecureServer/bin/Debug/net8.0/CryptoCore.dll
-/mnt/c/Users/Muhammed Gümüş/source/repos/SecureMessaging/SecureServer/bin/Debug/net8.0/CryptoCore.pdb
-/mnt/c/Users/Muhammed Gümüş/source/repos/SecureMessaging/SecureServer/obj/Debug/net8.0/SecureServer.csproj.AssemblyReference.cache
-/mnt/c/Users/Muhammed Gümüş/source/repos/SecureMessaging/SecureServer/obj/Debug/net8.0/SecureServer.GeneratedMSBuildEditorConfig.editorconfig
-/mnt/c/Users/Muhammed Gümüş/source/repos/SecureMessaging/SecureServer/obj/Debug/net8.0/SecureServer.AssemblyInfoInputs.cache
-/mnt/c/Users/Muhammed Gümüş/source/repos/SecureMessaging/SecureServer/obj/Debug/net8.0/SecureServer.AssemblyInfo.cs
-/mnt/c/Users/Muhammed Gümüş/source/repos/SecureMessaging/SecureServer/obj/Debug/net8.0/SecureServer.csproj.CoreCompileInputs.cache
-/mnt/c/Users/Muhammed Gümüş/source/repos/SecureMessaging/SecureServer/obj/Debug/net8.0/SecureServer.sourcelink.json
-/mnt/c/Users/Muhammed Gümüş/source/repos/SecureMessaging/SecureServer/obj/Debug/net8.0/SecureServer.csproj.CopyComplete
-/mnt/c/Users/Muhammed Gümüş/source/repos/SecureMessaging/SecureServer/obj/Debug/net8.0/SecureServer.dll
-/mnt/c/Users/Muhammed Gümüş/source/repos/SecureMessaging/SecureServer/obj/Debug/net8.0/refint/SecureServer.dll
-/mnt/c/Users/Muhammed Gümüş/source/repos/SecureMessaging/SecureServer/obj/Debug/net8.0/SecureServer.pdb
-/mnt/c/Users/Muhammed Gümüş/source/repos/SecureMessaging/SecureServer/obj/Debug/net8.0/SecureServer.genruntimeconfig.cache
-/mnt/c/Users/Muhammed Gümüş/source/repos/SecureMessaging/SecureServer/obj/Debug/net8.0/ref/SecureServer.dll
+/mnt/c/Users/admin/OneDrive/Masaüstü/SecureSON/SecureMessaging1/SecureServer/bin/Debug/net8.0/SecureServer
+/mnt/c/Users/admin/OneDrive/Masaüstü/SecureSON/SecureMessaging1/SecureServer/bin/Debug/net8.0/SecureServer.deps.json
+/mnt/c/Users/admin/OneDrive/Masaüstü/SecureSON/SecureMessaging1/SecureServer/bin/Debug/net8.0/SecureServer.runtimeconfig.json
+/mnt/c/Users/admin/OneDrive/Masaüstü/SecureSON/SecureMessaging1/SecureServer/bin/Debug/net8.0/SecureServer.dll
+/mnt/c/Users/admin/OneDrive/Masaüstü/SecureSON/SecureMessaging1/SecureServer/bin/Debug/net8.0/SecureServer.pdb
+/mnt/c/Users/admin/OneDrive/Masaüstü/SecureSON/SecureMessaging1/SecureServer/bin/Debug/net8.0/Microsoft.Win32.SystemEvents.dll
+/mnt/c/Users/admin/OneDrive/Masaüstü/SecureSON/SecureMessaging1/SecureServer/bin/Debug/net8.0/System.Drawing.Common.dll
+/mnt/c/Users/admin/OneDrive/Masaüstü/SecureSON/SecureMessaging1/SecureServer/bin/Debug/net8.0/runtimes/win/lib/net6.0/Microsoft.Win32.SystemEvents.dll
+/mnt/c/Users/admin/OneDrive/Masaüstü/SecureSON/SecureMessaging1/SecureServer/bin/Debug/net8.0/runtimes/unix/lib/net6.0/System.Drawing.Common.dll
+/mnt/c/Users/admin/OneDrive/Masaüstü/SecureSON/SecureMessaging1/SecureServer/bin/Debug/net8.0/runtimes/win/lib/net6.0/System.Drawing.Common.dll
+/mnt/c/Users/admin/OneDrive/Masaüstü/SecureSON/SecureMessaging1/SecureServer/bin/Debug/net8.0/CryptoCore.dll
+/mnt/c/Users/admin/OneDrive/Masaüstü/SecureSON/SecureMessaging1/SecureServer/bin/Debug/net8.0/CryptoCore.pdb
+/mnt/c/Users/admin/OneDrive/Masaüstü/SecureSON/SecureMessaging1/SecureServer/obj/Debug/net8.0/SecureServer.csproj.AssemblyReference.cache
+/mnt/c/Users/admin/OneDrive/Masaüstü/SecureSON/SecureMessaging1/SecureServer/obj/Debug/net8.0/SecureServer.GeneratedMSBuildEditorConfig.editorconfig
+/mnt/c/Users/admin/OneDrive/Masaüstü/SecureSON/SecureMessaging1/SecureServer/obj/Debug/net8.0/SecureServer.AssemblyInfoInputs.cache
+/mnt/c/Users/admin/OneDrive/Masaüstü/SecureSON/SecureMessaging1/SecureServer/obj/Debug/net8.0/SecureServer.AssemblyInfo.cs
+/mnt/c/Users/admin/OneDrive/Masaüstü/SecureSON/SecureMessaging1/SecureServer/obj/Debug/net8.0/SecureServer.csproj.CoreCompileInputs.cache
+/mnt/c/Users/admin/OneDrive/Masaüstü/SecureSON/SecureMessaging1/SecureServer/obj/Debug/net8.0/SecureServer.sourcelink.json
+/mnt/c/Users/admin/OneDrive/Masaüstü/SecureSON/SecureMessaging1/SecureServer/obj/Debug/net8.0/SecureServer.csproj.CopyComplete
+/mnt/c/Users/admin/OneDrive/Masaüstü/SecureSON/SecureMessaging1/SecureServer/obj/Debug/net8.0/SecureServer.dll
+/mnt/c/Users/admin/OneDrive/Masaüstü/SecureSON/SecureMessaging1/SecureServer/obj/Debug/net8.0/refint/SecureServer.dll
+/mnt/c/Users/admin/OneDrive/Masaüstü/SecureSON/SecureMessaging1/SecureServer/obj/Debug/net8.0/SecureServer.pdb
+/mnt/c/Users/admin/OneDrive/Masaüstü/SecureSON/SecureMessaging1/SecureServer/obj/Debug/net8.0/SecureServer.genruntimeconfig.cache
+/mnt/c/Users/admin/OneDrive/Masaüstü/SecureSON/SecureMessaging1/SecureServer/obj/Debug/net8.0/ref/SecureServer.dll

@@ -1,6 +1,3 @@
-using System;
-using System.Drawing;
-using System.Windows.Forms;
 using SecureClient.Services;
 
 namespace SecureClient
@@ -25,8 +22,6 @@ namespace SecureClient
             }
             System.Diagnostics.Debug.WriteLine($"[LOG] [CLIENT] {message}");
         }
-
-       
 
         private void btnSelectImage_Click(object sender, EventArgs e)
         {
@@ -67,11 +62,8 @@ namespace SecureClient
             }
 
             LogMessage($"Kayýt iþlemi baþlatýlýyor: {username}");
-
-            
             var registerResult = await _clientManager.Register(username, password, _selectedImage);
 
-            
             if (registerResult.success)
             {
                 LogMessage($"BAÞARILI: {registerResult.message} - Oturum: {username} olarak ayarlandý.");
@@ -79,6 +71,8 @@ namespace SecureClient
                 txtPassword.Enabled = false;
                 btnRegister.Enabled = false;
                 btnRegister.Text = "Oturum Açýldý";
+
+                StartHeartbeatLoop();
             }
             else
             {
@@ -86,7 +80,38 @@ namespace SecureClient
                 _clientManager = null;
             }
         }
-       
+
+        private void StartHeartbeatLoop()
+        {
+            Task.Run(async () =>
+            {
+                while (true)
+                {
+                    try
+                    {
+                        if (_clientManager != null && !string.IsNullOrEmpty(_clientManager.Username))
+                        {
+
+                            var result = await _clientManager.CheckMailbox();
+
+
+                            if (result.success && !string.IsNullOrEmpty(result.plainMessage))
+                            {
+
+                                this.Invoke((MethodInvoker)delegate
+                                {
+                                    LogMessage("--- YENÝ MESAJ ALINDI ---");
+                                    LogMessage($"Deþifrelenmiþ Mesaj: {result.plainMessage}");
+                                });
+                            }
+                        }
+                    }
+                    catch { }
+
+                    await Task.Delay(5000);
+                }
+            });
+        }
 
         private async void btnSendMessage_Click(object sender, EventArgs e)
         {
@@ -106,8 +131,6 @@ namespace SecureClient
             }
 
             LogMessage($"Mesaj gönderiliyor: {_clientManager.Username} -> {receiver}");
-
-            
             var sendResult = await _clientManager.SendMessage(receiver, message);
 
             if (sendResult.success)
@@ -115,40 +138,7 @@ namespace SecureClient
                 LogMessage($"BAÞARILI: {sendResult.message}");
                 txtMessageContent.Clear();
             }
-            else
-            {
-                LogMessage($"HATA: {sendResult.message}");
-            }
-        }
-
-        private async void btnCheckMailbox_Click(object sender, EventArgs e)
-        {
-            if (_clientManager == null || string.IsNullOrEmpty(_clientManager.Username))
-            {
-                LogMessage("HATA: Gelen kutusunu kontrol etmek için önce sisteme kayýt olmalýsýnýz.");
-                return;
-            }
-
-            LogMessage("Gelen kutusu kontrol ediliyor...");
-
-            var result = await _clientManager.CheckMailbox();
-
-            if (result.success)
-            {
-                if (!string.IsNullOrEmpty(result.plainMessage))
-                {
-                    LogMessage("--- YENÝ MESAJ ALINDI ---");
-                    LogMessage($"Deþifrelenmiþ Mesaj: {result.plainMessage}");
-                }
-                else
-                {
-                    LogMessage("Gelen kutunuzda bekleyen yeni mesaj yok.");
-                }
-            }
-            else
-            {
-                LogMessage($"HATA: Gelen kutusu kontrolü baþarýsýz. {result.message}");
-            }
+            else { LogMessage($"HATA: {sendResult.message}"); }
         }
 
         private void txtUsername_TextChanged(object sender, EventArgs e)

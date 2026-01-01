@@ -18,7 +18,6 @@ namespace SecureServer
 
             try
             {
-                // Linux'ta IPAddress.Any önemlidir.
                 ServerManager manager = new ServerManager(IPAddress.Any, 9999);
                 manager.StartListening();
 
@@ -26,7 +25,6 @@ namespace SecureServer
                 Console.WriteLine(" 'list' -> Aktif kullanıcıları göster");
                 Console.WriteLine(" 'exit' -> Sunucuyu kapat");
 
-                // Sonsuz döngü ile komut bekleme (Madde 5 için)
                 while (true)
                 {
                     string command = Console.ReadLine();

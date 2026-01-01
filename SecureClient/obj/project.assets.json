@@ -149,23 +149,23 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\Muhammed Gümüş\\.nuget\\packages\\": {},
+    "C:\\Users\\admin\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Muhammed Gümüş\\source\\repos\\SecureMessaging\\SecureClient\\SecureClient.csproj",
+      "projectUniqueName": "C:\\Users\\admin\\OneDrive\\Masaüstü\\secureSON\\SecureMessaging1\\SecureClient\\SecureClient.csproj",
       "projectName": "SecureClient",
-      "projectPath": "C:\\Users\\Muhammed Gümüş\\source\\repos\\SecureMessaging\\SecureClient\\SecureClient.csproj",
-      "packagesPath": "C:\\Users\\Muhammed Gümüş\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Muhammed Gümüş\\source\\repos\\SecureMessaging\\SecureClient\\obj\\",
+      "projectPath": "C:\\Users\\admin\\OneDrive\\Masaüstü\\secureSON\\SecureMessaging1\\SecureClient\\SecureClient.csproj",
+      "packagesPath": "C:\\Users\\admin\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\admin\\OneDrive\\Masaüstü\\secureSON\\SecureMessaging1\\SecureClient\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\Muhammed Gümüş\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\admin\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
@@ -181,8 +181,8 @@
         "net8.0-windows7.0": {
           "targetAlias": "net8.0-windows",
           "projectReferences": {
-            "C:\\Users\\Muhammed Gümüş\\source\\repos\\SecureMessaging\\CryptoCore\\CryptoCore.csproj": {
-              "projectPath": "C:\\Users\\Muhammed Gümüş\\source\\repos\\SecureMessaging\\CryptoCore\\CryptoCore.csproj"
+            "C:\\Users\\admin\\OneDrive\\Masaüstü\\secureSON\\SecureMessaging1\\CryptoCore\\CryptoCore.csproj": {
+              "projectPath": "C:\\Users\\admin\\OneDrive\\Masaüstü\\secureSON\\SecureMessaging1\\CryptoCore\\CryptoCore.csproj"
             }
           }
         }
@@ -196,7 +196,8 @@
         "enableAudit": "true",
         "auditLevel": "low",
         "auditMode": "direct"
-      }
+      },
+      "SdkAnalysisLevel": "9.0.300"
     },
     "frameworks": {
       "net8.0-windows7.0": {
@@ -220,7 +221,7 @@
             "privateAssets": "none"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.403/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.304/PortableRuntimeIdentifierGraph.json"
       }
     }
   }
